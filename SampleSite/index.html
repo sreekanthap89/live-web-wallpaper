@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Gradient Wallpaper</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, sans-serif; }
+  body {
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0ea5a4, #1a1a2e);
+    background-size: 400% 400%;
+    animation: drift 18s ease infinite;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+  }
+  @keyframes drift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .clock { color: rgba(255,255,255,0.92); font-size: 9rem; font-weight: 200; letter-spacing: 0.05em; }
+  .date { color: rgba(255,255,255,0.6); font-size: 1.6rem; font-weight: 300; margin-top: 0.5rem; }
+  .star { position: absolute; background: white; border-radius: 50%; opacity: 0.8; animation: twinkle 3s infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.2; } 50% { opacity: 0.9; } }
+</style>
+</head>
+<body>
+  <div class="clock" id="clock"></div>
+  <div class="date" id="date"></div>
+  <script>
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(s);
+    }
+    function tick() {
+      const now = new Date();
+      document.getElementById('clock').textContent =
+        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('date').textContent =
+        now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
